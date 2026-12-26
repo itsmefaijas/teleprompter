@@ -1,0 +1,1 @@
+{ "name": "teleprompter", "version": "1.0.0", "private": true, "description": "Browser teleprompter with wpm speed, pause marks, mirror mode and RTL", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
