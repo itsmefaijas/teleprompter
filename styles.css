@@ -106,3 +106,11 @@ textarea#script{width:100%;min-height:16rem;font-size:1.05rem;line-height:1.5}
 #bar button{padding:.35rem .7rem}#stage.playing #bar{opacity:.15}#stage.playing #bar:hover{opacity:1}
 #count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30vmin;font-weight:800;pointer-events:none}
 kbd{background:rgba(127,127,127,.2);border-radius:.3rem;padding:0 .35rem}
+
+/* v3 features */
+#roll .em{color:#ffd166;font-weight:800}#roll .note{color:#74D3F4;font-size:.6em;font-style:italic;opacity:.85}
+.fits{display:flex;flex-wrap:wrap;gap:.35rem}.fit{font-size:.8rem;padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line)}.fit.ok{color:var(--ok);border-color:currentColor}.fit.no{color:var(--muted)}
+.parts li{margin:.35rem 0}.parts button{margin-left:.4rem}
+.btnlike{display:inline-flex;align-items:center;padding:.5rem .9rem;border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;font-weight:600}
+#camView{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.35;pointer-events:none}
+#stage.withcam #roll{text-shadow:0 2px 6px #000}

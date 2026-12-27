@@ -24,5 +24,28 @@
     push(s.slice(last)); return out;
   }
   function clampSpeed(v) { return Math.min(400, Math.max(40, Math.round(v / 10) * 10)); }
-  return { words: words, pauses: pauses, duration: duration, fmt: fmt, pxPerSecond: pxPerSecond, dir: dir, blocks: blocks, clampSpeed: clampSpeed };
+
+  /** Words per minute needed to read the script in a given number of seconds (pauses included). */
+  function wpmFor(text, seconds) { var s = Number(seconds) - pauses(text); if (!(s > 0)) return null; return Math.round(words(text) / s * 60); }
+  /** Pieces of one paragraph: plain text, *emphasis*, and [note: …] cues that are shown but not read. */
+  function segments(text) {
+    var out = [], re = /\*([^*\n]+)\*|\[note:?\s*([^\]]*)\]/gi, last = 0, m, s = String(text || '');
+    while ((m = re.exec(s))) { if (m.index > last) out.push({ t: 'text', v: s.slice(last, m.index) }); out.push(m[1] != null ? { t: 'em', v: m[1] } : { t: 'note', v: m[2].trim() }); last = re.lastIndex; }
+    if (last < s.length) out.push({ t: 'text', v: s.slice(last) });
+    return out;
+  }
+  /** Split into parts that each fit in `seconds` at `wpm`, breaking only between paragraphs (for reel series). */
+  function chunk(text, seconds, wpm) {
+    var paras = String(text || '').split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean), parts = [], cur = [];
+    paras.forEach(function (p) {
+      var next = cur.concat(p).join('\n\n');
+      if (cur.length && duration(next, wpm) > seconds) { parts.push(cur.join('\n\n')); cur = [p]; } else cur.push(p);
+    });
+    if (cur.length) parts.push(cur.join('\n\n'));
+    return parts.map(function (t, i) { return { n: i + 1, text: t, seconds: Math.round(duration(t, wpm)), over: duration(t, wpm) > seconds }; });
+  }
+  /** Common video lengths and whether the script fits. */
+  function fits(text, wpm) { var d = duration(text, wpm); return [15, 30, 60, 90, 180].map(function (s) { return { seconds: s, ok: d <= s }; }); }
+
+  return { wpmFor: wpmFor, segments: segments, chunk: chunk, fits: fits, words: words, pauses: pauses, duration: duration, fmt: fmt, pxPerSecond: pxPerSecond, dir: dir, blocks: blocks, clampSpeed: clampSpeed };
 });

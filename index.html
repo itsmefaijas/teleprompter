@@ -16,7 +16,13 @@
 <header class="top"><h1>Teleprompter</h1><p>Read your script to camera, smoothly</p></header>
 <main>
 <section class="card">
-  <label class="field">Your script <span class="note">(blank line = new paragraph, <code>[pause]</code> or <code>[pause 5]</code> = stop for seconds)</span>
+  <div class="row">
+    <label class="field">Saved scripts<select id="lib"><option value="">Choose…</option></select></label>
+    <label class="field">Name<input id="libName" placeholder="Car care reel 1"></label>
+    <button id="libSave" type="button">Save</button><button id="libDel" type="button">Delete</button>
+    <label class="btnlike">Open .txt<input id="importTxt" type="file" accept=".txt,text/plain" hidden></label><button id="exportTxt" type="button">Download .txt</button>
+  </div>
+  <label class="field">Your script <span class="note">(blank line = new paragraph, <code>[pause]</code> or <code>[pause 5]</code> = stop for seconds, <code>*word*</code> = stress it, <code>[note: smile]</code> = a reminder that is shown but not read)</span>
   <textarea id="script" spellcheck="true">Hi, I'm Faijas.
 
 Today I'll show you three quick checks before a long drive. [pause]
@@ -29,19 +35,28 @@ Third, your wipers and washer fluid. Desert dust is hard on them.
 
 Follow for more simple car care tips.</textarea></label>
   <p class="note" id="stats"></p>
+  <div class="row fits" id="fits"></div>
+  <div class="row"><label class="field">Finish in (seconds)<input id="target" type="number" min="5" max="1800" placeholder="60"></label><button id="setSpeed" type="button">Set the speed for it</button><span class="note" id="targetMsg"></span></div>
+  <details><summary>Split a long script into reels</summary>
+    <div class="row"><label class="field">Each part up to<select id="partLen"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="90">90 s</option></select></label><button id="split" type="button">Split</button></div>
+    <ol class="parts" id="parts"></ol>
+  </details>
   <div class="row">
     <label class="field">Speed (words per minute) <output id="wpmOut">150</output><input id="wpm" type="range" min="40" max="400" step="10" value="150"></label>
     <label class="field">Text size <output id="sizeOut">56</output>px<input id="size" type="range" min="24" max="140" value="56"></label>
     <label class="field">Countdown<select id="cd"><option value="0">None</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select></label>
     <label class="field"><span><input id="mx" type="checkbox"> Mirror left/right</span></label>
     <label class="field"><span><input id="my" type="checkbox"> Flip upside down</span></label>
+    <label class="field">Reading line <output id="lineOut">38</output>% from top<input id="line" type="range" min="15" max="70" value="38"></label>
+    <label class="field"><span><input id="cam" type="checkbox"> Show my camera behind the text</span></label>
   </div>
+  <p class="note">The camera view is only for checking your framing; nothing is recorded or sent.</p>
   <div class="row"><button class="primary" id="start" type="button">Start prompter</button></div>
   <p class="note">Keys: <kbd>Space</kbd> play/pause · <kbd>↑</kbd><kbd>↓</kbd> speed · <kbd>←</kbd><kbd>→</kbd> jump back/forward · <kbd>+</kbd><kbd>−</kbd> size · <kbd>Esc</kbd> exit. On a phone, tap to play/pause and swipe to move.</p>
 </section>
 </main>
 <div id="stage" role="dialog" aria-label="Prompter">
-  <div id="roll"></div><div id="guide"></div><div id="count" aria-live="assertive"></div>
+  <video id="camView" muted playsinline autoplay hidden></video><div id="roll"></div><div id="guide"></div><div id="count" aria-live="assertive"></div>
   <div id="bar"><button id="play" type="button">Play</button><button id="slower" type="button" aria-label="Slower">−</button><span id="speed">150 wpm</span><button id="faster" type="button" aria-label="Faster">+</button><button id="back" type="button">Back</button><button id="restart" type="button">Restart</button><span id="time">0:00 / 0:00</span><button id="exit" type="button">Exit</button></div>
 </div>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/teleprompter">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
